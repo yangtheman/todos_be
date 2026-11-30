@@ -1,0 +1,6 @@
+build/
+.gradle/
+.kotlin/
+.idea/
+bin/
+todos.db*

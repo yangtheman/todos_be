@@ -1,0 +1,25 @@
+# Build output and dependencies (per-language .gitignore files cover most of these too)
+node_modules/
+target/
+.venv/
+__pycache__/
+_build/
+deps/
+.build/
+build/
+.gradle/
+vendor/
+.bundle/
+kotlin/*/bin/
+csharp/*/bin/
+csharp/*/obj/
+
+# Local data
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Crash dumps and OS files
+erl_crash.dump
+.DS_Store

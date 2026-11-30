@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- Database drivers are referenced here and nowhere else. Domain and
+       Application don't reference this project, so they can't see these types. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.0" />
+    <PackageReference Include="StackExchange.Redis" Version="2.13.23" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Todos.Application\Todos.Application.csproj" />
+  </ItemGroup>
+
+</Project>

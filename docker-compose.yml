@@ -1,0 +1,8 @@
+# Redis for the STORAGE=redis adapters. Runs on 6380 so it doesn't collide with
+# any other Redis already on the default port.
+services:
+  redis:
+    image: redis:latest
+    container_name: todos-redis
+    ports:
+      - "6380:6379"

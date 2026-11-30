@@ -1,0 +1,55 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Java clean (8901, memory)",
+      "request": "launch",
+      "mainClass": "com.example.todos.config.TodosApplication",
+      "projectName": "todos-clean",
+      "env": { "PORT": "8901", "STORAGE": "memory" }
+    },
+    {
+      "type": "java",
+      "name": "Java clean (8901, sqlite)",
+      "request": "launch",
+      "mainClass": "com.example.todos.config.TodosApplication",
+      "projectName": "todos-clean",
+      "cwd": "${workspaceFolder}/java/clean",
+      "env": { "PORT": "8901", "STORAGE": "sqlite" }
+    },
+    {
+      "type": "java",
+      "name": "Java clean (8901, redis)",
+      "request": "launch",
+      "mainClass": "com.example.todos.config.TodosApplication",
+      "projectName": "todos-clean",
+      "env": { "PORT": "8901", "STORAGE": "redis" }
+    },
+    {
+      "type": "java",
+      "name": "Java ddd (8902, memory)",
+      "request": "launch",
+      "mainClass": "com.example.todos.TodosApplication",
+      "projectName": "todos-ddd",
+      "env": { "PORT": "8902", "STORAGE": "memory" }
+    },
+    {
+      "type": "java",
+      "name": "Java ddd (8902, sqlite)",
+      "request": "launch",
+      "mainClass": "com.example.todos.TodosApplication",
+      "projectName": "todos-ddd",
+      "cwd": "${workspaceFolder}/java/ddd",
+      "env": { "PORT": "8902", "STORAGE": "sqlite" }
+    },
+    {
+      "type": "java",
+      "name": "Java ddd (8902, redis)",
+      "request": "launch",
+      "mainClass": "com.example.todos.TodosApplication",
+      "projectName": "todos-ddd",
+      "env": { "PORT": "8902", "STORAGE": "redis" }
+    }
+  ]
+}

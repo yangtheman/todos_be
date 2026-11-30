@@ -1,0 +1,65 @@
+{
+  // Kotlin has no reliable VS Code debugger, so run/test it through Gradle tasks.
+  // Terminal > Run Task... lists these.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Kotlin clean: run (9001)",
+      "type": "shell",
+      "command": "./gradlew run",
+      "options": { "cwd": "${workspaceFolder}/kotlin/clean", "env": { "PORT": "9001" } },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Kotlin ddd: run (9002)",
+      "type": "shell",
+      "command": "./gradlew run",
+      "options": { "cwd": "${workspaceFolder}/kotlin/ddd", "env": { "PORT": "9002" } },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Kotlin clean: test",
+      "type": "shell",
+      "command": "./gradlew test",
+      "options": { "cwd": "${workspaceFolder}/kotlin/clean" },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Kotlin ddd: test",
+      "type": "shell",
+      "command": "./gradlew test",
+      "options": { "cwd": "${workspaceFolder}/kotlin/ddd" },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Java clean: test",
+      "type": "shell",
+      "command": "mvn -q test",
+      "options": { "cwd": "${workspaceFolder}/java/clean" },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Java ddd: test",
+      "type": "shell",
+      "command": "mvn -q test",
+      "options": { "cwd": "${workspaceFolder}/java/ddd" },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Smoke test",
+      "type": "shell",
+      "command": "./smoke_test.sh http://localhost:${input:port}",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    { "id": "port", "type": "promptString", "description": "Port of the running server", "default": "8901" }
+  ]
+}

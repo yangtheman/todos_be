@@ -1,0 +1,34 @@
+#!/bin/sh
+# Starts the PHP built-in server on 127.0.0.1:$PORT (default 9101).
+# STORAGE=memory (default): todos live in var/todos.json because PHP keeps no memory between
+#   requests; deleting the file here gives each launch an empty store.
+# STORAGE=sqlite / redis: data is kept across restarts; reset with ../../reset_storage.sh.
+set -eu
+caller_dir="$(pwd)"
+cd "$(dirname "$0")/.."
+
+storage="${STORAGE:-memory}"
+case "$storage" in
+  memory)
+    rm -f var/todos.json
+    ;;
+  sqlite)
+    # php -S may run the router from another directory, so pass an absolute path.
+    # Default: todos.db in this project directory. A relative SQLITE_PATH is relative to the caller.
+    path="${SQLITE_PATH:-$(pwd)/todos.db}"
+    case "$path" in
+      /*) ;;
+      *) path="$caller_dir/$path" ;;
+    esac
+    export SQLITE_PATH="$path"
+    ;;
+  redis)
+    ;;
+  *)
+    echo "unknown STORAGE '$storage' (expected memory, sqlite, or redis)" >&2
+    exit 1
+    ;;
+esac
+export STORAGE="$storage"
+
+exec php -S "127.0.0.1:${PORT:-9101}" public/index.php

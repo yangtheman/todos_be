@@ -1,0 +1,34 @@
+{
+  // Pin JDK 21 for everything Java/Kotlin in this workspace. Without this, Maven and
+  // Gradle fall back to Homebrew's openjdk (27), which the Spring Boot / Kotlin builds don't target.
+  "java.jdt.ls.java.home": "/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home",
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-21",
+      "path": "/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home",
+      "default": true
+    }
+  ],
+  "java.import.gradle.java.home": "/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home",
+  "maven.terminal.customEnv": [
+    {
+      "environmentVariable": "JAVA_HOME",
+      "value": "/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home"
+    }
+  ],
+  "terminal.integrated.env.osx": {
+    "JAVA_HOME": "/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home"
+  },
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "files.exclude": {
+    "**/target": true,
+    "**/build": true,
+    "**/.gradle": true,
+    "**/node_modules": true,
+    "**/_build": true,
+    "**/deps": true,
+    "**/.build": true,
+    "**/vendor/bundle": true
+  },
+  "java.compile.nullAnalysis.mode": "disabled"
+}

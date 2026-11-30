@@ -1,0 +1,13 @@
+{
+    "name": "todos/clean",
+    "description": "Todo REST API, Clean Architecture, PHP built-in server",
+    "type": "project",
+    "require": {
+        "php": ">=8.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Todos\\": "src/"
+        }
+    }
+}

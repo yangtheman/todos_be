@@ -1,0 +1,13 @@
+{
+    "name": "todos/ddd",
+    "description": "Todo REST API, Domain-Driven Design, PHP built-in server",
+    "type": "project",
+    "require": {
+        "php": ">=8.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Todos\\": "src/"
+        }
+    }
+}
